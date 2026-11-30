@@ -75,7 +75,7 @@ const tiers = [
       'Same as Guided',
       'Full Partner Audit (Complete Personal Code + Behavioral Manual)',
       '4 x Total: 90min + (3) 60min',
-      'Private Voxer/WhatsApp (30 days)',
+      'Private Voxer/WhatsApp (60 days)',
       'Priority (< 24hrs weekdays)',
       'Yes (Joint Sessions Available)',
       'Private Analysis Included',
@@ -126,7 +126,7 @@ const CARDS: ICard[] = [
     description: 'For the woman ready to do the work on her own timeline.',
     listTitle: 'What You Get:',
     list: [
-      'The complete 12-module video curriculum (60-days access)',
+      'The complete 12-module video curriculum (90-day access)',
       'The Relationship Protocol Workbook (downloadable)',
       'Bonus: Your Personal Leelu Method Breakdown PDF',
     ],
@@ -273,14 +273,14 @@ export default function ChooseYourPathSection({
           </div>
         </div>
 
-        <h2 className='text-center font-canela font-thin text-brand-deep text-[60px] mt-[30px] lg:mt-[60px] lg:text-[72px] leading-[110%]'>
+        <h2
+          id='pricing'
+          className='scroll-mt-[210px] lg:scroll-mt-[300px] text-center font-canela font-thin text-brand-deep text-[60px] mt-[30px] lg:mt-[60px] lg:text-[72px] leading-[110%]'
+        >
           CHOOSE YOUR PATH
         </h2>
 
-        <div
-          id='pricing'
-          className='scroll-mt-[64px] lg:scroll-mt-[80px] mt-[80px] mb-[60px] lg:mb-[130px] lg:mt-[178px] grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-6 items-stretch'
-        >
+        <div className='mt-[80px] mb-[60px] lg:mb-[130px] lg:mt-[178px] grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-6 items-stretch'>
           {CARDS.map((card) => (
             <Card key={card.id} {...card} />
           ))}
