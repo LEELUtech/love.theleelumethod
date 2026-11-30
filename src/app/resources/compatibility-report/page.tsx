@@ -33,7 +33,7 @@ const CompatibilityReport = () => {
 
       <FooterPromo
         {...footerPromoContent}
-        wrapperClassName='mt-[100px] lg:mt-[220px]'
+        wrapperClassName='mt-[100px] lg:mt-[140px]'
         buttonClassName='!px-2 md:w-[70%]'
       />
 
