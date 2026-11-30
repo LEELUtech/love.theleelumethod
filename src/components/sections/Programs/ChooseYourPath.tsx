@@ -280,10 +280,7 @@ export default function ChooseYourPathSection({
           CHOOSE YOUR PATH
         </h2>
 
-        <div
-          id='pricing'
-          className='scroll-mt-[64px] lg:scroll-mt-[80px] mt-[80px] mb-[60px] lg:mb-[130px] lg:mt-[178px] grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-6 items-stretch'
-        >
+        <div className='mt-[80px] mb-[60px] lg:mb-[130px] lg:mt-[178px] grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-6 items-stretch'>
           {CARDS.map((card) => (
             <Card key={card.id} {...card} />
           ))}
