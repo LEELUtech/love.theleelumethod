@@ -1,6 +1,8 @@
 import Button from '@/components/ui/Button';
 import RotateOnView from '@/components/ui/RotateOnView';
+import LivePrice from '@/components/ui/LivePrice';
 import { PROGRAMS_LINKS } from '@/static/links';
+import { GUIDED_BREAKTHROUGH, PROTOCOL_ESSENTIALS, VIP_IMMERSION } from '@/utils/constants';
 import { Flex } from 'antd';
 import Image from 'next/image';
 import React from 'react';
@@ -17,7 +19,7 @@ const {
 const tiers = [
   {
     title: 'The Essentials',
-    price: '$497',
+    productId: PROTOCOL_ESSENTIALS,
     popular: false,
     features: [
       'Code-Level Transformation',
@@ -39,7 +41,7 @@ const tiers = [
   },
   {
     title: 'Guided Breakthrough',
-    price: '$1,700',
+    productId: GUIDED_BREAKTHROUGH,
     popular: true,
     features: [
       'Transformation + Deeper Diagnostics',
@@ -61,7 +63,7 @@ const tiers = [
   },
   {
     title: 'VIP Immersion',
-    price: '$4,997',
+    productId: VIP_IMMERSION,
     popular: false,
     features: [
       'Deepest Access / 360° Intervention',
@@ -229,7 +231,13 @@ const Card = ({ size, title, description, listTitle, list, link, id, for: forTex
   );
 };
 
-export default function ChooseYourPathSection({ cohortLabel }: { cohortLabel?: string | null }) {
+export default function ChooseYourPathSection({
+  cohortLabel,
+  pricesCents = {},
+}: {
+  cohortLabel?: string | null;
+  pricesCents?: Record<string, number | null>;
+}) {
   return (
     <section
       className='pt-0 pb-[122px] '
@@ -344,7 +352,7 @@ export default function ChooseYourPathSection({ cohortLabel }: { cohortLabel?: s
 
                   <div className='mt-10 text-left lg:text-center px-0 lg:px-4'>
                     <p className='font-canela lg:font-light mb-5 text-[48px]/[126%] lg:text-[32px] text-[#3C1212]'>
-                      {tier.price}
+                      <LivePrice productId={tier.productId} fallbackCents={pricesCents[tier.productId]} />
                     </p>
                     <Button
                       className='w-full lg:max-w-[450px] px-0'

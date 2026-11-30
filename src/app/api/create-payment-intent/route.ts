@@ -10,6 +10,7 @@ import { getStripe } from '@/lib/stripe';
 import type Stripe from 'stripe';
 import { randomUUID } from 'crypto';
 import { emitFunnelEvent } from '@/lib/emitFunnelEvent';
+import { resolveOfferingPriceCents, type OfferingPriceFields } from '@/utils/pricing';
 
 const stripe = getStripe();
 
@@ -198,15 +199,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
 
-    const offering = offeringSnap.data() as {
-      price?: number; // cents
+    const offering = offeringSnap.data() as OfferingPriceFields & {
       discount_price?: number; // cents
       currency?: string;
       space_id?: string;
       name?: string;
     };
 
-    const amount = typeof offering.price === 'number' ? offering.price : 0;
+    const amount = resolveOfferingPriceCents(offering);
     const currency = (offering.currency ?? 'USD').toLowerCase();
     const productName = offering.name ? String(offering.name) : null;
 

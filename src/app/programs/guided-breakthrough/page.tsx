@@ -1,5 +1,6 @@
 export const metadata = { title: "Guided Breakthrough | The Leelu Method" };
-export const revalidate = 300;
+// App Hosting (Cloud Run) does not finish background ISR regeneration, so Firestore-driven content is rendered per request.
+export const dynamic = 'force-dynamic';
 
 import CheckoutFormSectionLazy from '@/components/sections/Checkout/CheckoutFormSectionLazy';
 import { ProgramsHero } from '@/components/sections/Programs/components/hero';
