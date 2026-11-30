@@ -1,6 +1,8 @@
 import Button from '@/components/ui/Button';
 import RotateOnView from '@/components/ui/RotateOnView';
+import LivePrice from '@/components/ui/LivePrice';
 import { PROGRAMS_LINKS } from '@/static/links';
+import { GUIDED_BREAKTHROUGH, PROTOCOL_ESSENTIALS, VIP_IMMERSION } from '@/utils/constants';
 import { Flex } from 'antd';
 import Image from 'next/image';
 import React from 'react';
@@ -17,13 +19,13 @@ const {
 const tiers = [
   {
     title: 'The Essentials',
-    price: '$697',
+    productId: PROTOCOL_ESSENTIALS,
     popular: false,
     features: [
       'Code-Level Transformation',
       '12-Module Video Sequence',
       'Written Assignments (Curator Reviewed)',
-      '60-Day Circle Access + 2 Group Zooms + 3 Monthly Q&As',
+      '90-Day Circle Access + 2 Group Zooms + 3 Monthly Q&As',
       '3 Custom Reports: Personal Energy Map, Hidden Desires, Compatibility',
       '-',
       'Basic Couple Dynamics Report',
@@ -39,7 +41,7 @@ const tiers = [
   },
   {
     title: 'Guided Breakthrough',
-    price: '$1,700',
+    productId: GUIDED_BREAKTHROUGH,
     popular: true,
     features: [
       'Transformation + Deeper Diagnostics',
@@ -61,7 +63,7 @@ const tiers = [
   },
   {
     title: 'VIP Immersion',
-    price: '$4,997',
+    productId: VIP_IMMERSION,
     popular: false,
     features: [
       'Deepest Access / 360° Intervention',
@@ -229,10 +231,15 @@ const Card = ({ size, title, description, listTitle, list, link, id, for: forTex
   );
 };
 
-export default function ChooseYourPathSection({ cohortLabel }: { cohortLabel?: string | null }) {
+export default function ChooseYourPathSection({
+  cohortLabel,
+  pricesCents = {},
+}: {
+  cohortLabel?: string | null;
+  pricesCents?: Record<string, number | null>;
+}) {
   return (
     <section
-      id='pricing'
       className='pt-0 pb-[122px] '
       style={{
         background: "url('https://firebasestorage.googleapis.com/v0/b/leelu-tech.firebasestorage.app/o/love.theleelumethod%2Fbg%2Fchoose_your_path_bg.png?alt=media') no-repeat center center / cover",
@@ -270,7 +277,10 @@ export default function ChooseYourPathSection({ cohortLabel }: { cohortLabel?: s
           CHOOSE YOUR PATH
         </h2>
 
-        <div className='mt-[80px] mb-[60px] lg:mb-[130px] lg:mt-[178px] grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-6 items-stretch'>
+        <div
+          id='pricing'
+          className='scroll-mt-[64px] lg:scroll-mt-[80px] mt-[80px] mb-[60px] lg:mb-[130px] lg:mt-[178px] grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-6 items-stretch'
+        >
           {CARDS.map((card) => (
             <Card key={card.id} {...card} />
           ))}
@@ -282,7 +292,7 @@ export default function ChooseYourPathSection({ cohortLabel }: { cohortLabel?: s
               <span className='text-brand-primary'>Relationship Protocol</span> Tiers{' '}
             </h2>
             <p className='font-lato text-[24px]/[150%] text-center'>
-              Next cohort starts <span className='text-brand-primary'>{cohortLabel ?? 'March 18'}</span>
+              Instant access. Next live group starts <span className='text-brand-primary'>{cohortLabel ?? 'January 13, 2027'}</span>
             </p>
           </div>
 
@@ -342,7 +352,7 @@ export default function ChooseYourPathSection({ cohortLabel }: { cohortLabel?: s
 
                   <div className='mt-10 text-left lg:text-center px-0 lg:px-4'>
                     <p className='font-canela lg:font-light mb-5 text-[48px]/[126%] lg:text-[32px] text-[#3C1212]'>
-                      {tier.price}
+                      <LivePrice productId={tier.productId} fallbackCents={pricesCents[tier.productId]} />
                     </p>
                     <Button
                       className='w-full lg:max-w-[450px] px-0'

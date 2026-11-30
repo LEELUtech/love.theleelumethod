@@ -127,7 +127,7 @@ export default function CheckoutFormSection() {
 		!productLoading && product
 			? formatPriceFromCents(product.price, {
 					currency: product.currency ?? "USD",
-					showCents: true,
+					showCents: product.price % 100 !== 0,
 				})
 			: "...";
 

@@ -321,7 +321,7 @@ export default function ModulesSection({ cohortLabel }: { cohortLabel?: string |
           </p>
 
           <p className='mt-6 md:mt-8 text-center font-lato text-brand-deep text-[24px] md:text-[24px] lg:leading-[26px] leading-[150%]'>
-            Next cohort starts <span className='text-brand-primary'>{cohortLabel ?? 'March 18'}</span>
+            Instant access. Next live group starts <span className='text-brand-primary'>{cohortLabel ?? 'January 13, 2027'}</span>
           </p>
 
           {/* ================= PHASE 1 ================= */}

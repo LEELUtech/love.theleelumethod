@@ -1,5 +1,6 @@
 import { LogoIC } from '@/components/icons';
 import Button from '@/components/ui/Button';
+import LivePrice from '@/components/ui/LivePrice';
 import RotateOnView from '@/components/ui/RotateOnView';
 import Image from 'next/image';
 
@@ -7,6 +8,7 @@ export interface IProgramResult {
   title: string;
   description: string;
   investment?: number;
+  priceProductId?: string;
   link?: {
     label: string;
     href: string;
@@ -15,7 +17,7 @@ export interface IProgramResult {
 
 interface Props extends IProgramResult {} // eslint-disable-line @typescript-eslint/no-empty-object-type
 
-export const ProgramResult = ({ title, link, investment, description }: Props) => {
+export const ProgramResult = ({ title, link, investment, priceProductId, description }: Props) => {
   return (
     <section className='relative overflow-hidden bg-[#FFAD9821]'>
       <div
@@ -63,7 +65,13 @@ export const ProgramResult = ({ title, link, investment, description }: Props) =
           {description}
         </p>
 
-        {investment && <p className='text-[32px]/[126%] font-canela font-light mb-5'>Investment: ${investment}</p>}
+        {priceProductId ? (
+          <p className='text-[32px]/[126%] font-canela font-light mb-5'>
+            Investment: <LivePrice productId={priceProductId} fallbackCents={investment ? investment * 100 : null} />
+          </p>
+        ) : (
+          investment && <p className='text-[32px]/[126%] font-canela font-light mb-5'>Investment: ${investment}</p>
+        )}
 
         {link && (
           <Button

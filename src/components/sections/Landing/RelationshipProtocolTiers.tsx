@@ -17,7 +17,7 @@ export default function RelationshipProtocolTiers() {
       </h2>
 
       <p className='text-center font-lato font-normal text-[24px] lg:text-[24px] text-brand-deep mt-[26px]'>
-        Next cohort starts <span className='text-brand-primary'>March 18</span>
+        Instant access. Next live group starts <span className='text-brand-primary'>January 13, 2027</span>
       </p>
 
       <div className='lg:hidden mt-8 space-y-6'>
@@ -41,7 +41,7 @@ export default function RelationshipProtocolTiers() {
             { label: 'Partner Inclusion', value: 'No' },
             { label: 'Live Diagnostic', value: 'Audience Access' },
           ]}
-          price='$697'
+          price='$497'
           buttonText='BEGIN PROTOCOL'
         />
 
@@ -136,7 +136,7 @@ export default function RelationshipProtocolTiers() {
                 <TierRow text='Audience Access' last />
               </div>
 
-              <p className='mt-6 font-canela font-light text-[32px] text-brand-deep text-center'>$697</p>
+              <p className='mt-6 font-canela font-light text-[32px] text-brand-deep text-center'>$497</p>
 
               <Button
                 variant='dark'

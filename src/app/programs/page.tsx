@@ -1,5 +1,6 @@
 export const metadata = { title: "Programs | The Leelu Method" };
-export const revalidate = 300;
+// App Hosting (Cloud Run) does not finish background ISR regeneration, so Firestore-driven content is rendered per request.
+export const dynamic = 'force-dynamic';
 
 import ProgramPreloader from '@/app/programs/ProgramPreloader';
 import BlindSpotSection from '@/components/sections/Programs/BlindSpotSection';
@@ -14,8 +15,9 @@ import FooterLayout from '@/components/ui/footer/FooterLayout';
 import { FooterPromo } from '@/components/ui/footer/FooterPromo';
 import { PROGRAMS_LINKS } from '@/static/links';
 import SalesPageTagger from '@/components/sections/SalesPage/SalesPageTagger';
-import { PRELOAD_PROGRAM_PRODUCT_IDS } from '@/utils/constants';
+import { GUIDED_BREAKTHROUGH, PRELOAD_PROGRAM_PRODUCT_IDS, PROTOCOL_ESSENTIALS, VIP_IMMERSION } from '@/utils/constants';
 import { getCohortData } from '@/lib/cohort';
+import { getOfferingPricesCents } from '@/lib/offerings';
 
 const footerPromoContent = {
   title: 'I don’t guess. I calculate.',
@@ -28,7 +30,10 @@ const footerPromoContent = {
 };
 
 export default async function ProgramPage() {
-  const { label: cohortLabel } = await getCohortData();
+  const [{ label: cohortLabel }, pricesCents] = await Promise.all([
+    getCohortData(),
+    getOfferingPricesCents([PROTOCOL_ESSENTIALS, GUIDED_BREAKTHROUGH, VIP_IMMERSION]),
+  ]);
   return (
     <ProgramPreloader ids={[...PRELOAD_PROGRAM_PRODUCT_IDS]}>
       <main>
@@ -39,7 +44,7 @@ export default async function ProgramPage() {
         <ModulesSection cohortLabel={cohortLabel} />
         <WhoThisIsForSection />
         <TestimonialsSection />
-        <ChooseYourPathSection cohortLabel={cohortLabel} />
+        <ChooseYourPathSection cohortLabel={cohortLabel} pricesCents={pricesCents} />
         <FAQSection />
         <FooterPromo {...footerPromoContent} buttonClassName='!px-2 md:w-[70%]' />
         <FooterLayout withNavigation={false} />

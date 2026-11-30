@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { Product, FirestoreOfferingDoc } from '@/types';
+import { resolveOfferingPriceCents } from '@/utils/pricing';
 
 interface ProductState {
   productsById: Record<string, Product | undefined>;
@@ -60,7 +61,7 @@ const useProductStore = create<ProductState>((set, get) => ({
         title: data.title ?? '',
         name: data.name ?? '',
         description: data.description ?? '',
-        price: normalizePriceToCents(data.price),
+        price: resolveOfferingPriceCents(data),
         discount_price: typeof data.discount_price === 'number' ? normalizePriceToCents(data.discount_price) : undefined,
         currency: data.currency ?? 'USD',
         space_id: data.space_id,

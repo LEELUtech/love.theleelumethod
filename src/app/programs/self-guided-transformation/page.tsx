@@ -1,4 +1,6 @@
 export const metadata = { title: "Self-Guided Transformation | The Leelu Method" };
+// App Hosting (Cloud Run) does not finish background ISR regeneration, so Firestore-driven content is rendered per request.
+export const dynamic = 'force-dynamic';
 
 import { Suspense } from 'react';
 import ScrollToCheckout from './ScrollToCheckout';
@@ -17,10 +19,14 @@ import {
   selfGuidedWhoThisData,
 } from '@/components/sections/Programs/SelfGuidedTransformation/static';
 import { PROTOCOL_ESSENTIALS } from '@/utils/constants';
+import { getOfferingPricesCents } from '@/lib/offerings';
 import FooterLayout from '@/components/ui/footer/FooterLayout';
 import SalesPageTagger from '@/components/sections/SalesPage/SalesPageTagger';
 
-export default function SelfGuidedTransformationPage() {
+export default async function SelfGuidedTransformationPage() {
+  const { [PROTOCOL_ESSENTIALS]: priceCents } = await getOfferingPricesCents([PROTOCOL_ESSENTIALS]);
+  const investment = priceCents ? priceCents / 100 : undefined;
+
   return (
     <>
       <main className='overflow-x-hidden'>
@@ -28,7 +34,7 @@ export default function SelfGuidedTransformationPage() {
         <ProgramsWhoThis {...selfGuidedWhoThisData} />
         <MechanicsDeliverablesSection />
         <InsideProtocol />
-        <ProgramResult {...selfGuidedResultData} />
+        <ProgramResult {...selfGuidedResultData} investment={investment} priceProductId={PROTOCOL_ESSENTIALS} />
         <ProgramItWorks {...selfGuidedItWorksData} />
 
         <CostOfWaitingSection />
