@@ -150,7 +150,7 @@ export const selfGuidedResultData: IProgramResult = {
   title: 'Clarity.',
   description:
     'You stop operating on instinct (which is traumatized) and start operating on intelligence. You will know exactly why your past relationships failed and have the specific behavioral blueprint to build the next one on solid ground.',
-  investment: 697,
+  investment: 497,
   link: {
     label: ESSENTIALS_LINKS.RESULT_LINK.label,
     href: ESSENTIALS_LINKS.RESULT_LINK.href,

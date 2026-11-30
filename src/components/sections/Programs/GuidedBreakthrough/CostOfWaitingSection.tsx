@@ -128,7 +128,7 @@ export default function CostOfWaitingSection({ cohortLabel }: { cohortLabel?: st
 				</Button>
 
 				<p className="text-brand-primary font-lato font-normal text-[24px] leading-[150%] mt-[33px] mb-[112px]">
-					<span className="text-brand-deep">Next cohort starts</span> {cohortLabel ?? 'March 18'}
+					<span className="text-brand-deep">Instant access. Next live group starts</span> {cohortLabel ?? 'January 13, 2027'}
 				</p>
 			</div>
 		</Section>

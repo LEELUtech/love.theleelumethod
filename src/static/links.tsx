@@ -66,7 +66,7 @@ export const COMPABILITY_REPORT_LINKS: RecordLink = {
     href: '#checkout',
   },
   UNLOCK_LINK: {
-    label: 'UNLOCK MY COMPATIBILITY CODE - $3.33',
+    label: 'UNLOCK MY COMPATIBILITY CODE - $49',
     href: '#',
   },
   FOOTER_PROMO_LINK: {
