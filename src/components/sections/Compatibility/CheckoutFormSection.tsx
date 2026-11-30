@@ -359,10 +359,10 @@ export default function CheckoutFormSection() {
 	return (
 		<section
 			id="checkout"
-			className="relative bg-white overflow-visible lg:h-[742px] py-[80px] lg:py-0"
+			className="relative bg-white overflow-visible py-[80px] lg:py-0 lg:mb-[-100px]"
 		>
 
-			<div className="absolute inset-0 z-10">
+			<div className="absolute inset-0 lg:bottom-[100px] z-10">
 				<Image
 					src="/noise_bg.svg"
 					alt=""
