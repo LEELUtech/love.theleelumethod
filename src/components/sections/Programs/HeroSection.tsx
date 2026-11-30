@@ -1,4 +1,4 @@
-import ScrollToPricingButton from '@/components/sections/Programs/ScrollToPricingButton';
+import Button from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
 import RotateOnView from '@/components/ui/RotateOnView';
 import { PROGRAMS_LINKS } from '@/static/links';
@@ -96,7 +96,8 @@ const HeroSection = () => {
 
           {/* BUTTON */}
           <div className='order-5 w-full flex justify-center'>
-            <ScrollToPricingButton
+            <Button
+              variant='primary'
               className='w-full lg:w-[32%] mt-[32px]'
               href={PROGRAMS_LINKS.HERO_LINK.href}
               trackingData={{
@@ -106,7 +107,7 @@ const HeroSection = () => {
               }}
             >
               {PROGRAMS_LINKS.HERO_LINK.label}
-            </ScrollToPricingButton>
+            </Button>
           </div>
         </div>
       </div>
