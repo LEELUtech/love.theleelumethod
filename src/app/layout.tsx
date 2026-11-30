@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import localFont from "next/font/local";
-import { Figtree, Inter, Lato, Marcellus, Playfair_Display } from "next/font/google";
+import { Inter, Lato, Marcellus, Playfair_Display } from "next/font/google";
 import "./globals.css"
 import "react-international-phone/style.css";
 import UTMTracker from "@/components/ui/UTMTracker"
@@ -33,13 +33,6 @@ const lato = Lato({
   subsets: ["latin"],
   variable: "--font-lato",
   display: "swap",
-});
-
-const figtree = Figtree({
-	weight: ["400", "600", "700"],
-	subsets: ["latin"],
-	variable: "--font-figtree",
-	display: "swap",
 });
 
 const marcellus = Marcellus({
@@ -78,7 +71,7 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={`${inter.variable} ${playfair.variable} ${figtree.variable} ${lato.variable} ${marcellus.variable} ${canela.variable}`}
+			className={`${inter.variable} ${playfair.variable} ${lato.variable} ${marcellus.variable} ${canela.variable}`}
 		>
 			<body className="antialiased">
 				<UTMTracker />
